@@ -1,0 +1,6 @@
+employee,team,severity,status,createdAt,resolvedAt,reopened,taskId,control
+John Doe,Finance,Critical,Closed,2025-01-05,2025-01-06,No,T-001,Access Control
+Jane Smith,Finance,High,Closed,2025-01-07,2025-01-09,No,T-002,Data Privacy
+Raj Kumar,Finance,Medium,Open,2025-01-10,,No,T-003,Audit
+Priya Nair,Finance,Critical,Open,2025-01-11,,Yes,T-004,Penalty
+Amit Patel,Legal,Critical,Closed,2025-01-02,2025-01-04,No,T-005,License
