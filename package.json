@@ -1,0 +1,62 @@
+{
+  "name": "compliance-dashboard",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "electron": "electron .",
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "adm-zip": "^0.6.1",
+    "exceljs": "^4.4.0",
+    "express": "^5.3.0",
+    "jspdf": "^4.2.1",
+    "jspdf-autotable": "^5.0.9",
+    "jszip": "^3.10.1",
+    "lucide-react": "^0.468.0",
+    "pdfjs-dist": "^4.0.379",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "recharts": "^2.13.3",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "http-server": "^14.1.1",
+    "vite": "^8.3.8"
+  },
+  "main": "electron-main.cjs",
+  "build": {
+    "appId": "com.compliance.dashboard",
+    "productName": "ComplianceDashboard",
+    "directories": {
+      "output": "dist_electron"
+    },
+    "linux": {
+      "target": "deb",
+      "category": "Office",
+      "maintainer": "swaminathan <swaminathan@localhost>"
+    },
+    "executableName": "compliance-dashboard",
+    "files": [
+      "dist/**/*",
+      "electron-main.cjs",
+      "package.json"
+    ],
+    "extraMetadata": {
+      "main": "electron-main.cjs"
+    }
+  },
+  "author": {
+    "name": "Swaminathan",
+    "email": "swaminathan@hcltech.com"
+  },
+  "homepage": "https://hcltech.com",
+  "description": "Compliance Dashboard — offline desktop app"
+}

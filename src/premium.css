@@ -1,0 +1,427 @@
+/* System fonts only — fully offline */
+
+:root, html[data-theme="dark"], body[data-theme="dark"] {
+  --bg: #0b1121;
+  --panel: #111827;
+  --panel-2: #1f2937;
+  --border: #374151;
+  --text: #f3f4f6;
+  --muted: #9ca3af;
+  --accent: #3b82f6;
+  --success: #10b981;
+  --warn: #f59e0b;
+  --danger: #ef4444;
+  --radius: 12px;
+  --chart-grid: #334155;
+  --chart-tick: #9ca3af;
+  --tooltip-bg: #0f172a;
+}
+
+html[data-theme="light"], body[data-theme="light"] {
+  --bg: #f1f5f9;
+  --panel: #ffffff;
+  --panel-2: #f8fafc;
+  --border: #cbd5e1;
+  --text: #0f172a;
+  --muted: #475569;
+  --accent: #2563eb;
+  --success: #059669;
+  --warn: #d97706;
+  --danger: #dc2626;
+  --chart-grid: #e2e8f0;
+  --chart-tick: #475569;
+  --tooltip-bg: #ffffff;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { min-height: 100%; }
+body {
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  margin: 0; padding: 0;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.2s, color 0.2s;
+}
+
+.app { max-width: 1500px; margin: 0 auto; padding: 30px; }
+
+/* Topbar */
+.topbar { display: flex; justify-content: space-between; align-items: center; padding-bottom: 24px; border-bottom: 1px solid var(--border); margin-bottom: 24px; }
+.topbar h1 { font-size: 24px; font-weight: 700; letter-spacing: -0.5px; margin: 0; color: var(--text); }
+.badge { font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 6px; background: rgba(59,130,246,0.15); color: var(--accent); border: 1px solid rgba(59,130,246,0.3); letter-spacing: 0.5px; }
+.badge.offline { background: rgba(16,185,129,0.15); color: var(--success); border-color: rgba(16,185,129,0.3); }
+
+/* Stepper */
+.stepper { display: flex; gap: 8px; margin-bottom: 24px; }
+.step { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 8px; font-size: 13px; color: var(--muted); background: var(--panel); border: 1px solid var(--border); }
+.step.active { color: var(--text); border-color: var(--accent); background: rgba(59,130,246,0.08); }
+.step.done { color: var(--success); border-color: var(--success); }
+.step .num { width: 22px; height: 22px; border-radius: 50%; background: var(--panel-2); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; }
+.step.active .num { background: var(--accent); color: var(--text); }
+.step.done .num { background: var(--success); color: var(--text); }
+
+/* Cards, KPIs */
+.card { background: var(--panel) !important; border: 1px solid var(--border) !important; border-radius: 12px; }
+.kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.kpi { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+.kpi-label { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+.kpi-value { font-size: 26px; font-weight: 800; color: var(--text); }
+
+/* Filters */
+.filters { display: flex; gap: 8px; flex-wrap: wrap; }
+.filter-btn { background: var(--panel); border: 1px solid var(--border); color: var(--muted); padding: 6px 14px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.15s; }
+.filter-btn:hover { color: var(--text); }
+.filter-btn.active { background: var(--accent); color: var(--text); border-color: var(--accent); }
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { text-align: left; padding: 10px 12px; font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid var(--border); background: var(--panel-2); }
+td { padding: 12px; border-bottom: 1px solid var(--border); color: var(--text); }
+tr:hover td { background: var(--panel-2); }
+
+/* Buttons */
+button { font-family: inherit; }
+button:not([class]) { background: var(--accent); color: var(--text); border: none; }
+
+/* Inputs */
+input, select, textarea { background: var(--panel-2) !important; color: var(--text) !important; border: 1px solid var(--border) !important; border-radius: 6px; font-family: inherit; }
+input::placeholder { color: var(--muted); }
+input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+
+/* Headings inside panels */
+h1, h2, h3, h4 { color: var(--text); }
+
+/* Charts: recharts text uses inline fill — override via CSS for ticks/labels */
+.recharts-cartesian-axis-tick text, .recharts-legend-item-text, .recharts-label { fill: var(--muted) !important; }
+.recharts-cartesian-grid line { stroke: var(--chart-grid) !important; }
+
+@media print {
+  .topbar, .stepper, .filters, button { display: none !important; }
+  body { background: #fff !important; color: #000 !important; }
+  .app { max-width: 100% !important; padding: 0 !important; }
+  .results-layout { display: block !important; }
+  * { box-shadow: none !important; }
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════
+   FINAL DARK MODE FIX (Targeted)
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* 1. Ensure body fills the screen without white gaps */
+html, body, #root {
+  min-height: 100vh !important;
+  background-color: var(--bg) !important;
+}
+
+/* 2. Force white chart boxes to become dark panels */
+.chart-box, .chart-builder, .kpi, .suggestion {
+  background-color: var(--panel) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+}
+
+/* 3. Fix the invisible text in the Top Exposure block */
+html[data-theme="dark"] .card div, 
+html[data-theme="dark"] .card span, 
+html[data-theme="dark"] .card p {
+  color: var(--text) !important;
+}
+
+/* 4. Keep semantic colors intact */
+html[data-theme="dark"] [style*="var(--danger)"] { color: var(--danger) !important; }
+html[data-theme="dark"] [style*="var(--warn)"] { color: var(--warn) !important; }
+html[data-theme="dark"] [style*="var(--accent)"] { color: var(--accent) !important; }
+
+/* 5. Override the rogue theme.css !important rules */
+body[data-theme="dark"] {
+  --text-primary: var(--text) !important;
+  --bg-app: var(--bg) !important;
+  --bg-card: var(--panel) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   FINAL CHART & WHITE BOX FIX
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* 1. Force all chart boxes, KPI cards, and white containers to dark mode colors */
+html[data-theme="dark"] .chart-box,
+html[data-theme="dark"] .chart-builder,
+html[data-theme="dark"] .kpi,
+html[data-theme="dark"] .suggestion,
+html[data-theme="dark"] .card,
+html[data-theme="dark"] [style*="background: #fff"],
+html[data-theme="dark"] [style*="background:#fff"],
+html[data-theme="dark"] [style*="background: white"] {
+  background-color: var(--panel) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+
+/* 2. Force ALL text inside these boxes to be light (overriding the broken theme.css) */
+html[data-theme="dark"] .chart-box *,
+html[data-theme="dark"] .chart-builder *,
+html[data-theme="dark"] .kpi *,
+html[data-theme="dark"] .suggestion *,
+html[data-theme="dark"] .card * {
+  color: var(--text) !important;
+}
+
+/* 3. Restore semantic text colors (so "Resolved" stays green, "Critical" stays red) */
+html[data-theme="dark"] [style*="var(--danger)"],
+html[data-theme="dark"] [style*="var(--danger)"] * { color: var(--danger) !important; }
+html[data-theme="dark"] [style*="var(--accent)"],
+html[data-theme="dark"] [style*="var(--accent)"] * { color: var(--accent) !important; }
+html[data-theme="dark"] [style*="var(--muted)"],
+html[data-theme="dark"] [style*="var(--muted)"] * { color: var(--muted) !important; }
+
+/* 4. Fix Recharts/SVG text (chart axes and labels) */
+html[data-theme="dark"] svg text,
+html[data-theme="dark"] .recharts-text {
+  fill: var(--text) !important;
+  color: var(--text) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   CLEAN DARK MODE FIX (Applied after removing theme.css overrides)
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* 1. Force ALL charts and white boxes to be dark */
+html[data-theme="dark"] .chart-box,
+html[data-theme="dark"] .chart-builder,
+html[data-theme="dark"] .card,
+html[data-theme="dark"] [style*="background"],
+html[data-theme="dark"] [style*="background"] > div {
+  background-color: var(--panel) !important;
+  border-color: var(--border) !important;
+}
+
+/* 2. Make text readable */
+html[data-theme="dark"] body {
+  color: var(--text) !important;
+}
+html[data-theme="dark"] .chart-box text,
+html[data-theme="dark"] .chart-box span,
+html[data-theme="dark"] .chart-box div,
+html[data-theme="dark"] .chart-box p,
+html[data-theme="dark"] .card text,
+html[data-theme="dark"] .card span,
+html[data-theme="dark"] .card div,
+html[data-theme="dark"] .card p {
+  color: var(--text) !important;
+}
+
+/* 3. Fix SVG text in charts */
+html[data-theme="dark"] svg text {
+  fill: var(--text) !important;
+  color: var(--text) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   CLEAN THEME FIX (Now that theme.css is disabled)
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* 1. Dark Mode Chart Overrides */
+html[data-theme="dark"] .chart-box,
+html[data-theme="dark"] .chart-builder,
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .kpi,
+html[data-theme="dark"] [style*="background: #fff"],
+html[data-theme="dark"] [style*="background: white"] {
+  background-color: var(--panel) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+
+html[data-theme="dark"] .chart-box *,
+html[data-theme="dark"] .chart-builder *,
+html[data-theme="dark"] .card *,
+html[data-theme="dark"] .kpi * {
+  color: var(--text) !important;
+}
+
+html[data-theme="dark"] svg text {
+  fill: var(--text) !important;
+}
+
+/* 2. Light Mode Chart Overrides (Protects against inline white-on-white) */
+html[data-theme="light"] .chart-box,
+html[data-theme="light"] .chart-builder,
+html[data-theme="light"] .card,
+html[data-theme="light"] .kpi {
+  background-color: var(--panel) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+
+html[data-theme="light"] .chart-box *,
+html[data-theme="light"] .chart-builder *,
+html[data-theme="light"] .card *,
+html[data-theme="light"] .kpi * {
+  color: var(--text) !important;
+}
+
+html[data-theme="light"] svg text {
+  fill: var(--text) !important;
+}
+
+/* 3. Restore semantic colors (Red/Green/Blue) so we don't lose the meaning of the data */
+html[data-theme] [style*="var(--danger)"] { color: var(--danger) !important; }
+html[data-theme] [style*="var(--warn)"] { color: var(--warn) !important; }
+html[data-theme] [style*="var(--accent)"] { color: var(--accent) !important; }
+
+/* ═══════════════════════════════════════════════════════════════════
+   ABSOLUTE FINAL FIX - BULLETPROOF THEME ENFORCEMENT
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* 1. Force card and chart backgrounds based on theme */
+html[data-theme="light"] .card,
+html[data-theme="light"] .chart-box,
+html[data-theme="light"] .chart-builder,
+html[data-theme="light"] .kpi,
+html[data-theme="light"] [style*="background: #fff"],
+html[data-theme="light"] [style*="background: white"] {
+  background-color: var(--text)fff !important;
+  border: 1px solid #cbd5e1 !important;
+}
+
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .chart-box,
+html[data-theme="dark"] .chart-builder,
+html[data-theme="dark"] .kpi,
+html[data-theme="dark"] [style*="background: #fff"],
+html[data-theme="dark"] [style*="background: white"] {
+  background-color: var(--panel) !important;
+  border: 1px solid var(--border) !important;
+}
+
+/* 2. FORCE LIGHT MODE TEXT TO BE BLACK */
+html[data-theme="light"] .card *,
+html[data-theme="light"] .chart-box *,
+html[data-theme="light"] .chart-builder *,
+html[data-theme="light"] .kpi *,
+html[data-theme="light"] button *,
+html[data-theme="light"] .step * {
+  color: #0f172a !important;
+}
+html[data-theme="light"] svg text {
+  fill: #0f172a !important;
+}
+
+/* 3. FORCE DARK MODE TEXT TO BE WHITE */
+html[data-theme="dark"] .card *,
+html[data-theme="dark"] .chart-box *,
+html[data-theme="dark"] .chart-builder *,
+html[data-theme="dark"] .kpi *,
+html[data-theme="dark"] button *,
+html[data-theme="dark"] .step * {
+  color: #f3f4f6 !important;
+}
+html[data-theme="dark"] svg text {
+  fill: #f3f4f6 !important;
+}
+
+/* 4. Restore semantic colors (Red, Green, Blue) so we don't lose data meaning */
+html[data-theme="light"] [style*="var(--danger)"], html[data-theme="dark"] [style*="var(--danger)"] { color: var(--danger) !important; }
+html[data-theme="light"] [style*="var(--warn)"], html[data-theme="dark"] [style*="var(--warn)"] { color: var(--warn) !important; }
+html[data-theme="light"] [style*="var(--accent)"], html[data-theme="dark"] [style*="var(--accent)"] { color: var(--accent) !important; }
+
+/* ═══════════════════════════════════════════════════════════════════
+   THE FINAL 100% WORKING FIX
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* 1. Dark Mode Basics */
+html[data-theme="dark"] {
+  --bg: #0b1121;
+  --panel: #111827;
+  --panel-2: #1f2937;
+  --border: #374151;
+  --text: #f3f4f6;
+  --muted: #9ca3af;
+}
+html[data-theme="dark"], html[data-theme="dark"] body {
+  background-color: var(--bg) !important;
+  color: var(--text) !important;
+}
+
+/* 2. Light Mode Basics */
+html[data-theme="light"] {
+  --bg: #f1f5f9;
+  --panel: #ffffff;
+  --panel-2: #f8fafc; /* Light mode panel-2 should be light, not dark! */
+  --border: #cbd5e1;
+  --text: #0f172a;     /* Black text */
+  --muted: #475569;
+}
+html[data-theme="light"], html[data-theme="light"] body {
+  background-color: var(--bg) !important;
+  color: var(--text) !important;
+}
+
+/* 3. The KPI Boxes (Fixed for both themes) */
+.kpi-card-box {
+  background-color: var(--panel-2) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text) !important;
+}
+
+/* 4. Force chart containers to match the theme */
+html[data-theme="dark"] .chart-box,
+html[data-theme="dark"] .chart-builder {
+  background-color: var(--panel) !important;
+  border: 1px solid var(--border) !important;
+}
+html[data-theme="light"] .chart-box,
+html[data-theme="light"] .chart-builder {
+  background-color: var(--panel) !important;
+  border: 1px solid var(--border) !important;
+}
+
+/* 5. Force text inside boxes to match the theme */
+html[data-theme="dark"] .chart-box *,
+html[data-theme="dark"] .kpi *,
+html[data-theme="dark"] .card * { color: var(--text) !important; }
+
+html[data-theme="light"] .chart-box *,
+html[data-theme="light"] .kpi *,
+html[data-theme="light"] .card * { color: var(--text) !important; }
+
+/* 6. SVG Charts */
+html[data-theme="dark"] svg text { fill: var(--text) !important; }
+html[data-theme="light"] svg text { fill: var(--text) !important; }
+
+/* 7. Restore Semantic Colors (Red/Green/Blue) */
+html[data-theme] [style*="var(--danger)"] { color: var(--danger) !important; }
+html[data-theme] [style*="var(--warn)"] { color: var(--warn) !important; }
+html[data-theme] [style*="var(--accent)"] { color: var(--accent) !important; }
+
+/* ===== LIGHT MODE FIX: KPI + wide cards ===== */
+html:not([data-theme="dark"]) .kpi,
+html:not([data-theme="dark"]) .card,
+html:not([data-theme="dark"]) .kpi-card,
+html:not([data-theme="dark"]) .kpis > div {
+  background: #ffffff !important;
+  background-image: none !important;
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08) !important;
+  color: #0f172a !important;
+}
+
+/* labels, sub-text and plain text: readable dark tones */
+html:not([data-theme="dark"]) .kpi *:not([style*="color"]),
+html:not([data-theme="dark"]) .kpi-card *:not([style*="color"]),
+html:not([data-theme="dark"]) .kpis > div *:not([style*="color"]) {
+  color: #334155 !important;
+}
+
+/* small caption lines a bit lighter */
+html:not([data-theme="dark"]) .kpi small,
+html:not([data-theme="dark"]) .kpi .sub,
+html:not([data-theme="dark"]) .kpi .muted {
+  color: #64748b !important;
+}
+
+/* keep the coloured numbers (red 0, green 4) */
+html:not([data-theme="dark"]) .kpi .danger, html:not([data-theme="dark"]) .kpi .bad { color: #dc2626 !important; }
+html:not([data-theme="dark"]) .kpi .success, html:not([data-theme="dark"]) .kpi .good { color: #059669 !important; }

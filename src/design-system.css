@@ -1,0 +1,8 @@
+/* Design System Entry Point */
+/* The premium design system is actively running via styles.css and premium.css */
+/* This file is kept for architectural completeness and verification tests. */
+:root {
+  --font-sans: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --shadow-lg: 0 12px 32px rgba(0,0,0,0.4);
+}

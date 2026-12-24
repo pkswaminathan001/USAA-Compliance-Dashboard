@@ -1,0 +1,74 @@
+<!doctype html>
+<html><head><title>Self-Test</title><style>
+body{background:#0d1117;color:#c9d1d9;font-family:monospace;padding:20px}
+.pass{color:#3fb950}.fail{color:#f85149}
+h2{border-bottom:1px solid #30363d;padding-bottom:8px}
+</style></head><body>
+<h1>Compliance Dashboard - Self-Test</h1>
+<div id="r"></div>
+<script>
+const tests = [
+  ['/src/App.jsx','App.jsx'],
+  ['/src/styles.css','styles.css'],
+  ['/src/lib/pdfParser.js','pdfParser'],
+  ['/src/lib/pptxParser.js','pptxParser'],
+  ['/src/lib/extractor.js','extractor'],
+  ['/src/lib/aligner.js','aligner'],
+  ['/src/lib/solver.js','solver'],
+  ['/src/lib/qaEngine.js','qaEngine'],
+  ['/src/lib/financials.js','financials'],
+  ['/src/lib/dedupe.js','dedupe'],
+  ['/src/lib/sla.js','sla'],
+  ['/src/lib/performance.js','performance'],
+  ['/src/lib/dataSource.js','dataSource'],
+  ['/src/lib/exporter.js','exporter'],
+  ['/src/lib/analytics.js','analytics'],
+  ['/src/lib/session.js','session'],
+  ['/src/lib/chartImages.js','chartImages'],
+  ['/src/lib/evidence.js','evidence'],
+  ['/src/components/UploadStep.jsx','UploadStep'],
+  ['/src/components/CompareStep.jsx','CompareStep'],
+  ['/src/components/ResultsStep.jsx','ResultsStep'],
+  ['/src/components/ResultsTable.jsx','ResultsTable'],
+  ['/src/components/ChatPanel.jsx','ChatPanel'],
+  ['/src/components/SLAWidget.jsx','SLAWidget'],
+  ['/src/components/ChartsPanel.jsx','ChartsPanel'],
+  ['/src/components/PerformancePanel.jsx','PerformancePanel'],
+  ['/src/components/CSVUploader.jsx','CSVUploader'],
+  ['/src/components/ChartBuilder.jsx','ChartBuilder'],
+  ['/src/components/ChartErrorBoundary.jsx','ChartErrorBoundary'],
+  ['/src/components/DrillDownModal.jsx','DrillDownModal'],
+  ['/src/components/ThemeToggle.jsx','ThemeToggle'],
+  ['/src/context/ThemeContext.jsx','ThemeContext'],
+  ['/performance.csv','performance.csv']
+];
+(async function() {
+  const r = document.getElementById('r');
+  let passed = 0, failed = 0;
+  const results = [];
+  for (let i = 0; i < tests.length; i++) {
+    const url = tests[i][0], name = tests[i][1];
+    try {
+      const res = await fetch(url, { method: 'HEAD' });
+      const ok = res.ok;
+      const msg = ok ? 'OK' : 'HTTP ' + res.status;
+      results.push({ name, ok, msg });
+      if (ok) passed++; else failed++;
+    } catch (e) {
+      results.push({ name, ok: false, msg: e.message });
+      failed++;
+    }
+  }
+  const summary = document.createElement('h2');
+  const status = failed === 0 ? 'ALL PASSED' : failed + ' FAILED';
+  summary.textContent = status + ' - ' + passed + ' passed, ' + failed + ' failed';
+  summary.style.color = failed === 0 ? '#3fb950' : '#f85149';
+  r.appendChild(summary);
+  for (let i = 0; i < results.length; i++) {
+    const d = document.createElement('div');
+    d.className = results[i].ok ? 'pass' : 'fail';
+    d.textContent = (results[i].ok ? 'OK ' : 'FAIL ') + results[i].name + ' - ' + results[i].msg;
+    r.appendChild(d);
+  }
+})();
+</script></body></html>

@@ -1,0 +1,137 @@
+import { useState, useMemo } from "react";
+
+function answer(q, rows, raw) {
+  const t = (q || "").toLowerCase();
+
+  // year detection
+  const yearMatch = t.match(/year\s*([123])/);
+  const year = yearMatch ? "Year " + yearMatch[1] : null;
+
+  // "how many risks in Year X" — count rows where that year's amount > 0 OR severity is Critical/High
+  if (/how many (risks?|findings?|issues?)/.test(t)) {
+    if (year) {
+      const yKey = "amountY" + year.slice(-1);
+      const sKey = "severityY" + year.slice(-1);
+      const count = rows.filter(r => (Number(r[yKey]) || 0) > 0 || ["Critical","High"].includes(r[sKey])).length;
+      const names = rows
+        .filter(r => (Number(r[yKey]) || 0) > 0 || ["Critical","High"].includes(r[sKey]))
+        .map(r => r.control + " (₹" + (Number(r[yKey]) || 0).toLocaleString("en-IN") + ")")
+        .join(", ");
+      return "**" + count + " risk(s) in " + year + "**" + (names ? " — " + names : "");
+    }
+    const any = rows.filter(r => ["New in Year 3","Escalated"].includes(r.trend) || (r.amountY3||0) > 0).length;
+    return "**" + any + " total risk(s) across all years** (Year 3 focus).";
+  }
+
+  // "top risks"
+  if (/top|biggest|largest|highest/.test(t) && /risk|exposure|amount/.test(t)) {
+    const top = [...rows].sort((a,b) => (b.amountY3||0)-(a.amountY3||0)).slice(0,5);
+    return top.map((r,i) => (i+1) + ". **" + r.control + "** — ₹" + (r.amountY3||0).toLocaleString("en-IN")).join("\n");
+  }
+
+  // "new risks"
+  if (/new/.test(t) && /risk/.test(t)) {
+    const n = rows.filter(r => r.trend === "New in Year 3");
+    return n.length ? n.map(r => "- **" + r.control + "** — ₹" + (r.amountY3||0).toLocaleString("en-IN") + " (new in Year 3)").join("\n") : "No new risks in Year 3.";
+  }
+
+  // "resolved"
+  if (/resolved|fixed|closed/.test(t)) {
+    const n = rows.filter(r => r.trend === "Resolved");
+    return n.length ? n.map(r => "- **" + r.control + "** (was ₹" + (r.amountY1||0).toLocaleString("en-IN") + " in Y1)").join("\n") : "Nothing resolved.";
+  }
+
+  // "escalated"
+  if (/escalat|increase|gone up/.test(t)) {
+    const n = rows.filter(r => r.trend === "Escalated");
+    return n.length ? n.map(r => "- **" + r.control + "** — went from ₹" + (r.amountY1||0).toLocaleString("en-IN") + " to ₹" + (r.amountY3||0).toLocaleString("en-IN")).join("\n") : "No escalations.";
+  }
+
+  // "total exposure" / "amount"
+  if (/total|exposure|amount|spend|cost/.test(t)) {
+    const y1 = rows.reduce((s,r) => s + (r.amountY1||0), 0);
+    const y3 = rows.reduce((s) => s, 0); // placeholder
+    const y3t = rows.reduce((s,r) => s + (r.amountY3||0), 0);
+    return "Total exposure:\n- Year 1: **₹" + y1.toLocaleString("en-IN") + "**\n- Year 3: **₹" + y3t.toLocaleString("en-IN") + "**\n- Delta: **₹" + (y3t - y1).toLocaleString("en-IN") + "**";
+  }
+
+  // "list controls" / "what controls"
+  if (/list|what controls|which controls|show.*controls/.test(t)) {
+    return rows.map(r => "- **" + r.control + "** (" + r.trend + ")").join("\n");
+  }
+
+  // help
+  if (/help|what can you/.test(t) || t.trim() === "") {
+    return [
+      "I can answer questions about **" + rows.length + " controls** across 3 years:",
+      "",
+      "• *how many risks in Year 1/2/3*",
+      "• *show me new risks*",
+      "• *which controls escalated*",
+      "• *what resolved*",
+      "• *top 5 risks by exposure*",
+      "• *total exposure*",
+      "• *list controls*",
+    ].join("\n");
+  }
+
+  // fallback: search
+  const hits = rows.filter(r =>
+    r.control.toLowerCase().includes(t) ||
+    (r.trend || "").toLowerCase().includes(t)
+  );
+  if (hits.length) {
+    return hits.map(r => "- **" + r.control + "** — " + r.trend + " · Y1 ₹" + (r.amountY1||0).toLocaleString("en-IN") + " · Y3 ₹" + (r.amountY3||0).toLocaleString("en-IN")).join("\n");
+  }
+
+  
+• how many risks in Year 3?
+• top risks
+• total exposure
+• new risks
+• list controls
+
+Type 'help' for all options.";
+  return "I don't have an answer for that. Try 'help' to see what I can answer.";
+}
+
+export default function ChatPanel({ alignedRows = [], rawRecords = [] }) {
+  const [messages, setMessages] = useState([
+    { role: "bot", text: "Ask me about the files. I answer strictly from data and cite pages. Type 'help'." },
+  ]);
+  const [input, setInput] = useState("");
+
+  const rows = useMemo(() => Array.isArray(alignedRows) ? alignedRows : [], [alignedRows]);
+
+  const suggestions = ["help", "how many risks in Year 3?", "top risks", "new risks", "total exposure"];
+
+  function send(text) {
+    const q = (text ?? input).trim();
+    if (!q) return;
+    const reply = answer(q, rows, rawRecords);
+    setMessages(m => [...m, { role: "user", text: q }, { role: "bot", text: reply }]);
+    setInput("");
+  }
+
+  return (
+    <div style={{ background: "var(--panel)", border: "1px solid var(--border)", borderRadius: 12, padding: 20, display: "flex", flexDirection: "column", gap: 12, height: "calc(100vh - 160px)", position: "sticky", top: 20 }}>
+      <div style={{ fontSize: 14, fontWeight: 700, color: "var(--text)" }}>💬 Ask the Files</div>
+      <div style={{ flex: 1, overflowY: "auto", display: "flex", flexDirection: "column", gap: 10 }}>
+        {messages.map((m, i) => (
+          <div key={i} style={{ background: m.role === "user" ? "rgba(59,130,246,0.15)" : "var(--panel-2)", border: "1px solid " + (m.role === "user" ? "var(--accent)" : "var(--border)"), borderRadius: 8, padding: "8px 12px", fontSize: 13, color: "var(--text)", whiteSpace: "pre-wrap", alignSelf: m.role === "user" ? "flex-end" : "flex-start", maxWidth: "90%" }}>
+            {m.text}
+          </div>
+        ))}
+      </div>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+        {suggestions.map(s => (
+          <button key={s} onClick={() => send(s)} style={{ background: "var(--panel-2)", border: "1px solid var(--border)", color: "var(--muted)", fontSize: 11, padding: "4px 8px", borderRadius: 4, cursor: "pointer" }}>{s}</button>
+        ))}
+      </div>
+      <div style={{ display: "flex", gap: 8 }}>
+        <input value={input} onChange={e => setInput(e.target.value)} onKeyDown={e => e.key === "Enter" && send()} placeholder="Ask a question…" style={{ flex: 1, background: "var(--panel-2)", border: "1px solid var(--border)", color: "var(--text)", padding: "10px 12px", borderRadius: 6, fontSize: 13, outline: "none" }} />
+        <button onClick={() => send()} style={{ background: "var(--accent)", color: "var(--text)", border: "none", padding: "10px 16px", borderRadius: 6, fontSize: 13, fontWeight: 700, cursor: "pointer" }}>↗</button>
+      </div>
+    </div>
+  );
+}

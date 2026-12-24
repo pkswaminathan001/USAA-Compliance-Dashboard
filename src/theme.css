@@ -1,0 +1,11 @@
+:root {
+  --bg-app: #f5f7fa; --bg-card: #ffffff; --bg-subtle: #eef2f7;
+  --text-primary: #0f172a; --text-secondary: #334155; --text-muted: #64748b;
+  --border: #cbd5e1; --accent: #2563eb;
+}
+body.dark, body[data-theme="dark"], html[data-theme="dark"] {
+  --bg-app: #0f172a; --bg-card: #1e293b; --bg-subtle: #334155;
+  --text-primary: #f8fafc; --text-secondary: #cbd5e1; --text-muted: #94a3b8;
+  --border: #475569; --accent: #60a5fa;
+}
+html, body { background: var(--bg-app) !important; color: var(--text-primary) !important; }

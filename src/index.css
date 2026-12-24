@@ -1,0 +1,98 @@
+
+/* Fix: active filter buttons — white text on blue background */
+.filter-btn.active,
+.filter-chip.active,
+button.active,
+button[aria-pressed="true"] {
+  color: #ffffff !important;
+}
+
+/* Fix: ensure text is visible (white) on colored action buttons */
+button[style*="background"],
+.btn-primary,
+.btn-success,
+.btn-download,
+button.primary,
+button.success,
+button.download {
+  color: #ffffff !important;
+}
+
+/* Also target the green button by background-color pattern in inline styles */
+button[style*="background-color: rgb(1"],
+button[style*="background-color: #0"],
+button[style*="background: #0"],
+button[style*="background: rgb(1"] {
+  color: #ffffff !important;
+}
+
+/* Force green/primary action buttons to show white, unclipped text */
+button[style*="background: rgb(16, 185, 129)"],
+button[style*="background: #10b981"],
+button[style*="background: #059669"],
+button[style*="background: #16a34a"],
+button[style*="background-color: #10b981"],
+button[style*="background-color: #059669"],
+button[style*="background-color: #16a34a"],
+button.excel-btn,
+button.download-btn,
+.btn-success,
+.btn-download {
+  color: #ffffff !important;
+  min-width: 120px !important;
+  width: auto !important;
+  padding: 8px 18px !important;
+  overflow: visible !important;
+  white-space: nowrap !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+}
+
+button[style*="background: rgb(16, 185, 129)"] *,
+button[style*="background: #10b981"] *,
+button[style*="background: #059669"] *,
+.btn-success *,
+.btn-download * {
+  color: #ffffff !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Force white text on success/green buttons in both light and dark mode */
+button[style*="var(--success)"] {
+  color: #ffffff !important;
+}
+
+
+/* Force white text on green/success buttons */
+button[style*="var(--success)"],
+button[style*="background: var(--success)"] {
+  color: #ffffff !important;
+}
+
+
+/* ═══ Definitive Button Contrast Fixes ═══ */
+.btn-excel,
+button[style*="var(--success)"],
+button[class*="excel"],
+button[class*="download"] {
+  color: #ffffff !important;
+  background-color: var(--success) !important;
+}
+.btn-excel * {
+  color: #ffffff !important;
+}
+/* Filter tabs active: white text on blue */
+.filter-btn.active,
+.filter-tab.active {
+  background: var(--accent) !important;
+  color: #ffffff !important;
+  border-color: var(--accent) !important;
+}
+/* Light mode safety for success buttons */
+[data-theme="light"] button[style*="var(--success)"],
+[data-theme="light"] .btn-excel {
+  color: #ffffff !important;
+}
