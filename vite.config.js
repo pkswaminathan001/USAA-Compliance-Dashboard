@@ -1,7 +1,7 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 export default defineConfig({
+  base: "/USAA-Compliance-Dashboard/",
   plugins: [react()],
-  base: "./",
-  build: { outDir: "dist", assetsDir: "assets" }
+  build: { outDir: "dist", chunkSizeWarningLimit: 2000 }
 });

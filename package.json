@@ -8,7 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "electron": "electron .",
-    "start": "node server.mjs"
+    "start": "node server.mjs",
+    "deploy": "npm run build && gh-pages -d dist"
   },
   "dependencies": {
     "adm-zip": "^0.6.1",
@@ -28,6 +29,7 @@
     "@vitejs/plugin-react": "^4.3.4",
     "electron": "^45.8.2",
     "electron-builder": "^26.18.0",
+    "gh-pages": "^6.3.0",
     "http-server": "^14.1.1",
     "vite": "^8.3.8"
   },

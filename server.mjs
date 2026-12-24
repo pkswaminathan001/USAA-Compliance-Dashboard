@@ -10,7 +10,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = process.env.PORT || 3000;
 
 const BASIC_USER = process.env.BASIC_AUTH_USER || "swaminathan";
-const BASIC_PASS = process.env.BASIC_AUTH_PASS || "Swaminathan@123";
+const BASIC_PASS = process.env.BASIC_AUTH_PASS || "change-me";
 const LLM_BASE_URL = process.env.LLM_BASE_URL || "http://127.0.0.1:8091";
 const LLM_API_KEY  = process.env.LLM_API_KEY  || (() => {
   try { return readFileSync("/home/swaminathan/.config/saig/llama-api-key", "utf8").trim(); }

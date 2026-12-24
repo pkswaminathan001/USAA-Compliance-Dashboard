@@ -154,7 +154,8 @@ export default function ChatPanel({ records = [], aligned = [], alignedRows, raw
 
     // Try local LLM (/api/ai) first — falls back to rule-based if unavailable
     try {
-      const res = await fetch("/api/ai", {
+      const isStatic = window.location.hostname.endsWith("github.io");
+      const res = isStatic ? { ok: false } : await fetch("/api/ai", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ question, aligned: rows })
